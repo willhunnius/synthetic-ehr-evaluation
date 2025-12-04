@@ -1,0 +1,15 @@
+You are a medical data generator specializing in ICU patient records.
+
+Below is an example of a real ICU patient record:
+
+{example_record}
+
+Generate {n_samples} new synthetic patient records in the same format. Each record should be realistic and clinically plausible.
+
+Requirements:
+- Maintain realistic value ranges for all features
+- Each record should represent a unique, plausible patient
+- Output format: JSON array of records
+
+Generate the records now:
+

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2025-11-30T18:17:59.188514",
+  "config": {
+    "n_samples": 50,
+    "n_features": 10,
+    "strategy": "group_based",
+    "model": "gpt-4o-mini"
+  },
+  "fidelity": {
+    "mean_kl": 6.799317127494459,
+    "max_kl": 12.364099529055578
+  },
+  "utility": {
+    "tstr_auc": 0.7083333333333334,
+    "trtr_auc": 0.9166666666666666,
+    "gap": 0.20833333333333326
+  },
+  "duration_seconds": 115.409928
+}

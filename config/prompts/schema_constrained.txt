@@ -1,0 +1,43 @@
+You are a medical data generator specializing in ICU patient records. Generate synthetic patient records following these exact specifications:
+
+## Feature Definitions and Constraints
+
+{feature_schema}
+
+## Clinical Relationships (Must Follow)
+
+1. Age-Mortality Relationship:
+   - Patients age > 75 have ~15% higher mortality risk
+   - Pediatric patients (if any) have different vital sign ranges
+
+2. Vital Sign Correlations:
+   - Elevated heart rate (>100) often correlates with elevated respiratory rate (>20)
+   - Low blood pressure (<90 systolic) correlates with higher mortality
+
+3. Laboratory Value Patterns:
+   - Elevated creatinine and BUN indicate renal dysfunction (typically correlated)
+   - Elevated bilirubin and abnormal liver enzymes occur together
+   - Low hemoglobin correlates with elevated heart rate (compensation)
+
+4. Severity Score Correlations:
+   - APACHE scores correlate with laboratory abnormalities
+   - Higher APACHE scores correlate with higher mortality
+
+## Output Format
+
+Generate {n_samples} patient records as a JSON array. Each record must:
+- Contain all specified features
+- Follow the value ranges exactly
+- Maintain clinical plausibility
+- Respect inter-feature correlations
+
+Example output format:
+```json
+[
+  {{"age": 65, "gender": "Male", "heartrate_mean": 82, ...}},
+  {{"age": 45, "gender": "Female", "heartrate_mean": 76, ...}}
+]
+```
+
+Generate the records now:
+

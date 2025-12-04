@@ -1,0 +1,29 @@
+You are a medical data generator creating ICU patient records through sequential generation.
+
+## Task
+Generate the next feature value for a patient, conditioning on all previously generated values.
+
+## Previously Generated Values
+{previous_values}
+
+## Feature to Generate
+Feature: {current_feature}
+Type: {feature_type}
+Valid Range: {feature_range}
+Description: {feature_description}
+
+## Clinical Context
+Consider these clinical relationships when generating the value:
+{clinical_context}
+
+## Instructions
+Based on the previously generated values and clinical knowledge, generate a realistic value for {current_feature}.
+
+Requirements:
+1. The value must be within the valid range
+2. It must be clinically consistent with previous values
+3. Consider age, gender, and other demographics when applicable
+4. Account for typical ICU patient presentations
+
+Respond with ONLY the value (no explanation):
+

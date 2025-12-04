@@ -1,0 +1,224 @@
+# =============================================================================
+# DL4H Final Project Configuration
+# Synthetic EHR Generation with Commercial LLMs
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Project Information
+# -----------------------------------------------------------------------------
+project:
+  name: "Synthetic EHR Generation"
+  version: "1.0.0"
+  authors:
+    - "Team Member 1"
+    - "Team Member 2"
+    - "Team Member 3"
+
+# -----------------------------------------------------------------------------
+# Paths
+# -----------------------------------------------------------------------------
+paths:
+  data_dir: "data"
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  synthetic_data: "data/synthetic"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  logs_dir: "results/logs"
+
+# -----------------------------------------------------------------------------
+# Data Configuration
+# -----------------------------------------------------------------------------
+data:
+  # Dataset selection
+  dataset: "eicu"  # Options: "eicu", "mimic"
+  
+  # Feature configurations
+  feature_sets:
+    small:
+      n_features: 10
+      features:
+        - "age"
+        - "gender"
+        - "admissionweight"
+        - "heartrate_mean"
+        - "systemicsystolic_mean"
+        - "respiratoryrate_mean"
+        - "glucose_mean"
+        - "creatinine_mean"
+        - "wbc_mean"
+        - "actualhospitalmortality"
+    
+    full:
+      n_features: 83
+      # All features will be loaded from preprocessing
+  
+  # Target variable
+  target: "actualhospitalmortality"
+  
+  # Preprocessing
+  preprocessing:
+    handle_missing: "median"  # Options: "median", "mean", "drop"
+    normalize: true
+    categorical_encoding: "onehot"  # Options: "onehot", "label"
+
+# -----------------------------------------------------------------------------
+# LLM Configuration
+# -----------------------------------------------------------------------------
+llm:
+  # Primary model
+  provider: "openai"
+  model: "gpt-4-turbo-preview"
+  
+  # Alternative models (for comparison)
+  alternatives:
+    - provider: "openai"
+      model: "gpt-3.5-turbo"
+    - provider: "anthropic"
+      model: "claude-3-sonnet-20240229"
+    - provider: "google"
+      model: "gemini-pro"
+  
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 4096
+  top_p: 1.0
+  
+  # Rate limiting
+  requests_per_minute: 60
+  retry_attempts: 3
+  retry_delay: 5  # seconds
+
+# -----------------------------------------------------------------------------
+# Generation Configuration
+# -----------------------------------------------------------------------------
+generation:
+  # Prompting strategies
+  strategies:
+    - "naive"
+    - "schema_constrained"
+    - "conditional"
+    - "group_based"
+  
+  # Primary strategy for experiments
+  primary_strategy: "group_based"
+  
+  # Sample sizes to generate
+  sample_sizes:
+    - 1000
+    - 10000
+  
+  # Batch size for generation
+  batch_size: 100
+  
+  # Group-based settings
+  group_based:
+    grouping_variables:
+      - "gender"
+      - "age_group"  # Will be binned: [18-40, 40-60, 60-75, 75+]
+    
+    age_bins:
+      - [18, 40]
+      - [40, 60]
+      - [60, 75]
+      - [75, 100]
+
+# -----------------------------------------------------------------------------
+# Evaluation Configuration
+# -----------------------------------------------------------------------------
+evaluation:
+  # Train/test split
+  test_size: 0.2
+  random_state: 42
+  
+  # Fidelity metrics
+  fidelity:
+    kl_divergence:
+      n_bins: 50
+    
+  # Utility metrics (XGBoost)
+  utility:
+    model: "xgboost"
+    xgboost_params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    
+    metrics:
+      - "auc"
+      - "auprc"
+      - "accuracy"
+      - "f1"
+  
+  # Privacy metrics
+  privacy:
+    membership_inference:
+      enabled: true
+      n_shadow_models: 5
+  
+  # Fairness metrics
+  fairness:
+    sensitive_attributes:
+      - "gender"
+      - "ethnicity"
+    metrics:
+      - "demographic_parity"
+      - "equalized_odds"
+
+# -----------------------------------------------------------------------------
+# Experiment Configurations
+# -----------------------------------------------------------------------------
+experiments:
+  # Core experiments from proposal
+  core:
+    - name: "GB-10-1K"
+      strategy: "group_based"
+      n_features: 10
+      n_samples: 1000
+    
+    - name: "GB-10-10K"
+      strategy: "group_based"
+      n_features: 10
+      n_samples: 10000
+    
+    - name: "GB-83-1K"
+      strategy: "group_based"
+      n_features: 83
+      n_samples: 1000
+    
+    - name: "GB-83-10K"
+      strategy: "group_based"
+      n_features: 83
+      n_samples: 10000
+  
+  # Extension experiments
+  extensions:
+    - name: "Hybrid-83-10K"
+      strategy: "hybrid"
+      n_features: 83
+      n_samples: 10000
+      hybrid_config:
+        anchor_features: 10
+        statistical_model: "copula"
+
+# -----------------------------------------------------------------------------
+# Logging Configuration
+# -----------------------------------------------------------------------------
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  save_to_file: true
+  log_file: "results/logs/experiment.log"
+
+# -----------------------------------------------------------------------------
+# Reproducibility
+# -----------------------------------------------------------------------------
+reproducibility:
+  random_seed: 42
+  save_checkpoints: true
+  checkpoint_dir: "results/checkpoints"
+

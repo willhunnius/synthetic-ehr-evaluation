@@ -1,0 +1,44 @@
+You are a medical data generator specializing in ICU patient records. Generate synthetic patient records for a specific demographic group.
+
+## Demographic Group
+{group_description}
+
+## Group Statistics (from real data)
+{group_statistics}
+
+## Feature Definitions
+{feature_definitions}
+
+## Clinical Considerations for This Group
+
+{clinical_considerations}
+
+## Requirements
+
+1. **Distribution Matching**: Generated values should match the provided group statistics
+2. **Clinical Plausibility**: All records must represent realistic ICU patients
+3. **Inter-feature Correlations**: Maintain realistic relationships between features
+4. **Mortality Rate**: Target mortality rate for this group is {mortality_rate}%
+
+## Output Format
+
+Generate {n_samples} patient records as a JSON array.
+
+Each record must include:
+{required_features}
+
+Example format:
+```json
+[
+  {example_record}
+]
+```
+
+## Important Notes
+- Do NOT include patients from other demographic groups
+- Ensure variety in the generated records (avoid duplicates)
+- All values must be within realistic clinical ranges
+- Preserve the correlation structure typical of this demographic
+
+Generate {n_samples} patient records for the {group_name} group now:
+

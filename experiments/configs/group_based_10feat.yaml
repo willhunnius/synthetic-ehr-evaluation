@@ -1,0 +1,58 @@
+# Experiment Configuration: Group-Based Generation with 10 Features
+# This is the primary configuration for the reproducibility study
+
+name: "GB-10-1K"
+description: "Group-based synthetic EHR generation with 10 features, 1000 samples"
+
+# Data settings
+data:
+  dataset: "eicu"
+  n_features: 10
+  feature_set: "predefined"  # Use predefined 10-feature set
+  
+# Generation settings
+generation:
+  strategy: "group_based"
+  n_samples: 1000
+  batch_size: 100
+  
+  llm:
+    provider: "openai"
+    model: "gpt-4-turbo-preview"
+    temperature: 0.7
+    max_tokens: 4096
+  
+  group_based:
+    grouping_variables:
+      - "gender"
+      - "age_group"
+    age_bins:
+      - [18, 40]
+      - [40, 60]
+      - [60, 75]
+      - [75, 100]
+
+# Evaluation settings
+evaluation:
+  fidelity:
+    kl_bins: 50
+  utility:
+    model: "xgboost"
+    cv_folds: 5
+  privacy:
+    mia_enabled: true
+  fairness:
+    sensitive_attributes:
+      - "gender"
+      - "ethnicity"
+
+# Output settings
+output:
+  save_synthetic: true
+  save_metrics: true
+  save_figures: true
+  output_dir: "results/GB-10-1K"
+
+# Reproducibility
+seed: 42
+

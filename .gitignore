@@ -1,0 +1,144 @@
+# =============================================================================
+# Git Ignore for DL4H Final Project
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Environment and Secrets (CRITICAL - Never commit these!)
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# -----------------------------------------------------------------------------
+# Protected Health Information (PHI) - HIPAA Compliance
+# -----------------------------------------------------------------------------
+data/raw/
+data/processed/*.csv
+data/processed/*.parquet
+data/synthetic/*.csv
+*.csv
+*.parquet
+!*example*.csv
+
+# eICU and MIMIC data files
+*.csv.gz
+*.txt.gz
+eicu*/
+mimic*/
+physionet*/
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# -----------------------------------------------------------------------------
+# Jupyter Notebooks
+# -----------------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Notebook outputs (optional - remove if you want to track outputs)
+notebooks/*.html
+
+# -----------------------------------------------------------------------------
+# IDE and Editors
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# OS Files
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------------
+# Logs and Temporary Files
+# -----------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+*.temp
+.cache/
+
+# -----------------------------------------------------------------------------
+# Results (Large files - track selectively)
+# -----------------------------------------------------------------------------
+results/figures/*.png
+results/figures/*.pdf
+results/logs/
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+!results/logs/.gitkeep
+
+# Model checkpoints (if any)
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.pkl
+*.joblib
+
+# -----------------------------------------------------------------------------
+# Coverage Reports
+# -----------------------------------------------------------------------------
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# -----------------------------------------------------------------------------
+# API Response Caches
+# -----------------------------------------------------------------------------
+.llm_cache/
+api_cache/
+
